@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Danis 🤍</title>
+  <!-- Google Fonts: Playfair Display untuk heading elegan, Quicksand untuk body -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================
+       SAKURA CONTAINER - Bunga sakura jatuh terus
+       ============================================ -->
+  <div id="sakura-container" aria-hidden="true"></div>
+
+  <!-- ============================================
+       CONFETTI CANVAS - Efek confetti saat buka kado
+       ============================================ -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============================================
+       LOADING SCREEN - Animasi sakura berputar
+       ============================================ -->
+  <div id="loading-screen" role="status" aria-label="Loading">
+    <div class="sakura-spinner">
+      <div class="s-petal p1"></div>
+      <div class="s-petal p2"></div>
+      <div class="s-petal p3"></div>
+      <div class="s-petal p4"></div>
+      <div class="s-petal p5"></div>
+    </div>
+    <p class="loading-text">Preparing something special for you...</p>
+  </div>
+
+  <!-- ============================================
+       LOCK SCREEN - Ala iPhone dengan keypad angka
+       ============================================ -->
+  <div id="lock-screen">
+    <div class="lock-content">
+      <!-- Jam dan tanggal real-time -->
+      <div class="lock-time" id="lock-time">00:00</div>
+      <div class="lock-date" id="lock-date">Monday, January 1</div>
+      <p class="lock-subtitle">Enter PIN to open your gift</p>
+
+      <!-- 6 titik indikator PIN -->
+      <div class="pin-dots" id="pin-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <!-- Keypad angka 1-9, kosong, 0, hapus -->
+      <div class="keypad" id="keypad">
+        <button class="key" data-num="1">1</button>
+        <button class="key" data-num="2">2</button>
+        <button class="key" data-num="3">3</button>
+        <button class="key" data-num="4">4</button>
+        <button class="key" data-num="5">5</button>
+        <button class="key" data-num="6">6</button>
+        <button class="key" data-num="7">7</button>
+        <button class="key" data-num="8">8</button>
+        <button class="key" data-num="9">9</button>
+        <div class="key-empty"></div>
+        <button class="key" data-num="0">0</button>
+        <button class="key key-backspace" data-num="backspace" aria-label="Hapus">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 002-2V6a2 2 0 00-2-2z"/>
+            <line x1="18" y1="9" x2="12" y2="15"/>
+            <line x1="12" y1="9" x2="18" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================
+       PIN ERROR POPUP - Muncul saat PIN salah
+       ============================================ -->
+  <div id="pin-popup" role="alertdialog" aria-label="PIN salah">
+    <div class="popup-content glass-card">
+      <p class="popup-text">Oops... that's not our secret code 🥺</p>
+      <button id="popup-ok" class="popup-btn">Try Again</button>
+    </div>
+  </div>
+
+  <!-- ============================================
+       GIFT BOX ANIMATION - Animasi kado terbuka
+       ============================================ -->
+  <div id="gift-animation">
+  <div class="gift-scene">
+    <!-- Tutup kado -->
+    <div class="gift-lid">
+      <div class="gift-ribbon-lid"></div>
+      <div class="gift-bow">
+        <div class="bow-loop bow-l"></div>
+        <div class="bow-loop bow-r"></div>
+        <div class="bow-knot"></div>
+      </div>
+    </div>
+    <!-- Badan kado -->
+    <div class="gift-body">
+      <div class="gift-ribbon-v"></div>
+      <div class="gift-ribbon-h"></div>
+      <div class="gift-glow"></div>
+      <div class="gift-sparkle s1">&#10022;</div>
+      <div class="gift-sparkle s2">&#10022;</div>
+      <div class="gift-sparkle s3">&#10022;</div>
+      <div class="gift-sparkle s4">&#10022;</div>
+      <div class="gift-sparkle s5">&#10022;</div>
+      <div class="gift-sparkle s6">&#10022;</div>
+    </div>
+  </div>
+</div>
+
+  <!-- ============================================
+       MAIN CONTENT - Konten utama setelah kado terbuka
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- HERO SECTION - Ucapan dengan typing effect -->
+    <section id="hero">
+      <div class="hero-inner">
+        <h1 class="typing-text" id="typing-text" aria-label="Happy Birthday Danis"></h1>
+        <p class="hero-subtitle scroll-animate">A special gift wrapped with love, just for you</p>
+        <div class="scroll-indicator scroll-animate">
+          <span>Scroll Down</span>
+          <div class="scroll-arrow"></div>
+        </div>
+      </div>
+      <!-- Dekorasi blur di hero -->
+      <div class="hero-decor d1" aria-hidden="true"></div>
+      <div class="hero-decor d2" aria-hidden="true"></div>
+    </section>
+
+    <!-- LITTLE NOTES SECTION - 5 kartu catatan kecil -->
+    <section id="little-notes">
+      <h2 class="section-title scroll-animate">Little Notes For You <span class="title-icon">&#x1F48C;</span></h2>
+      <div class="notes-grid">
+        <div class="note-card glass-card scroll-animate" style="--delay: 0s">
+          <div class="note-number">01</div>
+          <p>Thank you for coming into my life, semoga semesta selalu baik sama kamu &#10024;</p>
+        </div>
+        <div class="note-card glass-card scroll-animate" style="--delay: 0.1s">
+          <div class="note-number">02</div>
+          <p>I hope you always find happiness, karena kamu pantas mendapatkan semua hal baik di dunia ini &#128149;</p>
+        </div>
+        <div class="note-card glass-card scroll-animate" style="--delay: 0.2s">
+          <div class="note-number">03</div>
+          <p>Please take care of yourself, karena ada seseorang yang selalu berharap kamu baik-baik aja &#127800;</p>
+        </div>
+        <div class="note-card glass-card scroll-animate" style="--delay: 0.3s">
+          <div class="note-number">04</div>
+          <p>No matter how busy life gets, jangan lupa istirahat dan tetap jadi diri kamu yang selalu aku kagumi &#129416;</p>
+        </div>
+        <div class="note-card glass-card scroll-animate" style="--delay: 0.4s">
+          <div class="note-number">05</div>
+          <p>I hope this year gives you more reasons to smile, and semoga aku masih bisa jadi bagian dari cerita-cerita baik kamu &#128171;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SECTION - 5 foto polaroid dengan lightbox -->
+    <section id="gallery">
+      <h2 class="section-title scroll-animate">Our Moments <span class="title-icon">&#x1F4F8;</span></h2>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Polaroid 1 -->
+<div class="polaroid scroll-animate" data-index="0" style="--rot: -3deg">
+  <img src="images/1.jpeg" alt="Our beautiful journey" loading="lazy">
+  <p class="polaroid-caption">Looking good, as always</p>
+</div>
+<!-- Polaroid 2 -->
+<div class="polaroid scroll-animate" data-index="1" style="--rot: 2deg">
+  <img src="images/2.jpeg" alt="Laughter together" loading="lazy">
+  <p class="polaroid-caption">Just being you is enough</p>
+</div>
+<!-- Polaroid 3 -->
+<div class="polaroid scroll-animate" data-index="2" style="--rot: -2deg">
+  <img src="images/3.jpeg" alt="Precious moments" loading="lazy">
+  <p class="polaroid-caption">One of my favorite moments</p>
+</div>
+<!-- Polaroid 4 -->
+<div class="polaroid scroll-animate" data-index="3" style="--rot: 3deg">
+  <img src="images/4.jpeg" alt="Together forever" loading="lazy">
+  <p class="polaroid-caption">Every picture has a story</p>
+</div>
+<!-- Polaroid 5 -->
+<div class="polaroid scroll-animate" data-index="4" style="--rot: -1.5deg">
+  <img src="images/5.jpeg" alt="Making memories" loading="lazy">
+  <p class="polaroid-caption">Here's to many more memories</p>
+</div>
+      </div>
+    </section>
+
+    <!-- SWEET MESSAGES SECTION - 3 kartu pesan manis -->
+    <section id="A-Little-Note-For-You🤍">
+      <h2 class="section-title scroll-animate">A ittle Note For You🤍 <span class="title-icon">&#x1F36F;</span></h2>
+      <div class="messages-grid">
+        <div class="message-card glass-card scroll-animate" style="--delay: 0s">
+          <div class="message-quote">&#10077;</div>
+          <p>Happy birthday denisss 🤍 Wishing you all the best things in life. Semoga di umur yang baru ini kamu selalu sehat, bahagia, dan semua hal baik yang kamu perjuangin bisa pelan-pelan tercapai. Jangan lupa buat selalu take care of yourself ya.</p>
+        </div>
+        <div class="message-card glass-card scroll-animate" style="--delay: 0.15s">
+          <div class="message-quote">&#10077;</div>
+          <p>Thank you for being someone who makes my days a little better. Aku seneng bisa kenal kamu, ngobrol sama kamu, dan punya banyak cerita bareng kamu. Semoga kamu selalu dikelilingi hal-hal baik dan orang-orang yang tulus sayang sama kamu.</p>
+        </div>
+        <div class="message-card glass-card scroll-animate" style="--delay: 0.3s">
+          <div class="message-quote">&#10077;</div>
+          <p>I hope this new chapter brings you more happiness, success, and beautiful moments. Tetap jadi kamu yang sekarang ya, jangan lupa kalau ada seseorang yang selalu support dan doain yang terbaik buat kamu. Enjoy your special day, happy birthday ✨</p>
+        </div>
+      </div>
+    </section>
+
+<!-- SPOTIFY NOW PLAYING CARD -->
+<section id="now-playing">
+  <h2 class="section-title scroll-animate">Music For You <span class="title-icon">&#127925;</span></h2>
+  <div class="spotify-card scroll-animate">
+    <div class="spotify-album">
+      <img id="sp-album-img" src="images/1.jpg" alt="Album Art">
+    </div>
+    <div class="spotify-info">
+      <span class="sp-label">NOW PLAYING</span>
+      <span class="sp-title" id="sp-title">Until I Found You</span>
+      <div class="sp-progress">
+        <div class="sp-progress-bar" id="sp-progress-bar"></div>
+      </div>
+    </div>
+    <div class="spotify-controls">
+      <button class="sp-btn" id="sp-prev" aria-label="Previous">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button class="sp-btn sp-btn-play" id="sp-play" aria-label="Play/Pause">
+        <svg class="sp-icon-play" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="sp-icon-pause" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+      <button class="sp-btn" id="sp-next" aria-label="Next">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+    <!-- ENDING SECTION - Halaman penutup -->
+    <section id="ending">
+      <div class="ending-inner scroll-animate">
+        <div class="ending-heart" aria-hidden="true">&#9825;</div>
+        <h2>Thank You For Being You</h2>
+        <p class="ending-text">
+          You are the reason behind every smile, every happy thought, and every beautiful moment.
+          May this birthday bring you endless joy and may all your dreams come true.
+        </p>
+        <p class="ending-signature">— From Laras &#x1F90D;</p>
+        <button id="close-gift" class="btn-close-gift">&#10084;&#65039; Close Gift</button>
+      </div>
+      <div class="ending-decor" aria-hidden="true"></div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       LIGHTBOX - Modal untuk melihat foto galeri
+       ============================================ -->
+  <div id="lightbox" role="dialog" aria-label="Foto diperbesar">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Tutup">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto selanjutnya">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <img id="lightbox-img" src="" alt="Foto diperbesar">
+    <p class="lightbox-caption" id="lightbox-caption"></p>
+  </div>
+
+  <!-- ============================================
+       MUSIC PLAYER - Pemutar musik modern dengan playlist
+       ============================================ -->
+  <div id="music-player">
+    <!-- Tombol play/pause -->
+    <button id="music-toggle" class="player-btn" aria-label="Play/Pause musik">
+      <svg class="icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    <!-- Info lagu & progress bar -->
+    <div class="player-track">
+      <span id="track-name">Until I Found You</span>
+      <div class="progress-container" id="progress-container">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+    <!-- Tombol prev & next -->
+    <div class="player-controls">
+      <button id="music-prev" class="player-btn-sm" aria-label="Lagu sebelumnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+      </button>
+      <button id="music-next" class="player-btn-sm" aria-label="Lagu selanjutnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1598 @@
+/* ==============================================
+   1. CSS VARIABLES - Warna & ukuran utama
+   Ganti nilai di sini untuk mengubah tema
+   ============================================== */
+:root {
+  --maroon: #800020;
+  --dark-maroon: #5C0015;
+  --deep-maroon: #3D000D;
+  --pink: #FF69B4;
+  --light-pink: #FFB6C1;
+  --soft-pink: #FFC0CB;
+  --rose: #E8A0BF;
+  --cream: #FDF5E6;
+  --warm-cream: #FFF8F0;
+  --white: #FFFFFF;
+  --text-dark: #3D000D;
+  --text-light: #FDF5E6;
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-blur: 14px;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Quicksand', 'Segoe UI', sans-serif;
+}
+
+/* ==============================================
+   2. RESET & BASE STYLES
+   ============================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-light);
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* Background bertingkat untuk kedalaman visual */
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(255, 105, 180, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 20%, rgba(255, 182, 193, 0.06) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 85%, rgba(128, 0, 32, 0.12) 0%, transparent 50%),
+    linear-gradient(160deg, var(--deep-maroon) 0%, var(--dark-maroon) 35%, var(--maroon) 65%, var(--dark-maroon) 100%);
+  background-attachment: fixed;
+}
+
+/* Mencegah scroll saat loading/lock screen */
+body.no-scroll {
+  overflow: hidden;
+}
+
+/* Glassmorphism card umum */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+}
+
+/* Gambar responsif default */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==============================================
+   3. SAKURA PETALS - Bunga sakura jatuh
+   ============================================== */
+#sakura-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -30px;
+  background: linear-gradient(135deg, var(--light-pink), var(--soft-pink));
+  border-radius: 50% 0 50% 50%;
+  opacity: 0;
+  animation: sakura-fall var(--duration) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes sakura-fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: var(--opacity);
+  }
+  50% {
+    transform: translateY(55vh) translateX(calc(var(--sway) * 0.6)) rotate(360deg);
+  }
+  90% {
+    opacity: var(--opacity);
+  }
+  100% {
+    transform: translateY(110vh) translateX(var(--sway)) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ==============================================
+   4. LOADING SCREEN - Animasi bunga sakura berputar
+   ============================================== */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--deep-maroon);
+  z-index: 10003;
+  transition: opacity 0.6s ease;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Spinner bunga sakura */
+.sakura-spinner {
+  width: 70px;
+  height: 70px;
+  position: relative;
+  animation: spinner-rotate 2s linear infinite;
+}
+
+.s-petal {
+  position: absolute;
+  width: 16px;
+  height: 26px;
+  background: linear-gradient(to bottom, var(--light-pink), var(--pink));
+  border-radius: 50% 50% 50% 0;
+  left: 50%;
+  top: 50%;
+  margin-left: -8px;
+  margin-top: -26px;
+  transform-origin: 50% 100%;
+  animation: petal-breathe 1.5s ease-in-out infinite;
+}
+
+.p1 { transform: rotate(0deg); animation-delay: 0s; }
+.p2 { transform: rotate(72deg); animation-delay: 0.15s; }
+.p3 { transform: rotate(144deg); animation-delay: 0.3s; }
+.p4 { transform: rotate(216deg); animation-delay: 0.45s; }
+.p5 { transform: rotate(288deg); animation-delay: 0.6s; }
+
+@keyframes spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes petal-breathe {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Teks loading */
+.loading-text {
+  margin-top: 30px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--soft-pink);
+  letter-spacing: 0.5px;
+  animation: text-pulse 2s ease-in-out infinite;
+}
+
+@keyframes text-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ==============================================
+   5. LOCK SCREEN - Desain ala iPhone
+   ============================================== */
+#lock-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Background blur gelap */
+  background: rgba(30, 0, 8, 0.92);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  z-index: 10001;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+#lock-screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Efek shake saat PIN salah */
+#lock-screen.shake {
+  animation: lock-shake 0.5s ease;
+}
+
+@keyframes lock-shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+  20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+.lock-content {
+  text-align: center;
+  width: 300px;
+  max-width: 90vw;
+}
+
+/* Jam besar di atas */
+.lock-time {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.lock-date {
+  font-size: 0.9rem;
+  color: var(--soft-pink);
+  font-weight: 500;
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+}
+
+.lock-subtitle {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+/* Titik indikator PIN */
+.pin-dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--light-pink);
+  background: transparent;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.dot.filled {
+  background: var(--light-pink);
+  animation: dot-pop 0.25s ease;
+}
+
+@keyframes dot-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Keypad angka */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.key {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.1s ease;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.key:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.key:active {
+  background: rgba(255, 182, 193, 0.3);
+  transform: scale(0.93);
+}
+
+.key-empty {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+}
+
+.key-backspace {
+  font-size: 1.2rem;
+  color: var(--light-pink);
+}
+
+/* ==============================================
+   6. PIN ERROR POPUP
+   ============================================== */
+#pin-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10002;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+#pin-popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup-content {
+  padding: 35px 40px;
+  text-align: center;
+  max-width: 340px;
+  width: 90%;
+  animation: popup-in 0.35s ease;
+}
+
+@keyframes popup-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.popup-text {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 22px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+
+.popup-btn {
+  padding: 10px 32px;
+  border: 1px solid var(--light-pink);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--light-pink);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.popup-btn:hover {
+  background: var(--light-pink);
+  color: var(--deep-maroon);
+}
+
+/* ==============================================
+   7. GIFT BOX ANIMATION
+   ============================================== */
+
+/* ==============================================
+   7. GIFT BOX ANIMATION
+   ============================================== */
+#gift-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 0, 8, 0.95);
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+#gift-animation.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gift-scene {
+  position: relative;
+  width: 180px;
+  height: 240px;
+  /* Efek tekan + mantul sebelum terbuka */
+  animation: box-press 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) 1.5s forwards;
+  transform-origin: 50% 100%;
+}
+
+/* Animasi tekan lalu mantul */
+@keyframes box-press {
+  0% {
+    transform: scale(1, 1);
+  }
+  20% {
+    /* Ditekan ke bawah, melebar sedikit */
+    transform: scale(1.08, 0.82);
+  }
+  45% {
+    /* Mantul naik sedikit */
+    transform: scale(0.96, 1.06);
+  }
+  65% {
+    /* Turun lagi sedikit */
+    transform: scale(1.02, 0.95);
+  }
+  80% {
+    /* Mantul halus */
+    transform: scale(0.99, 1.02);
+  }
+  100% {
+    /* Kembali normal, siap terbuka */
+    transform: scale(1, 1);
+  }
+}
+
+/* ---- TUTUP KADO ---- */
+.gift-lid {
+  position: absolute;
+  top: 30px;
+  left: -18px;
+  width: 216px;
+  height: 60px;
+  background: linear-gradient(135deg, #B00030, #800020, #A0002A);
+  border-radius: 6px;
+  z-index: 3;
+  transform-origin: 50% 100%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  /* Mulai terbuka setelah animasi tekan selesai (1.5 + 2.2 = 3.7s) */
+  animation: lid-open 1s cubic-bezier(0.4, 0, 0.2, 1) 3.7s forwards;
+}
+
+/* Pita di tutup kado */
+.gift-ribbon-lid {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(90deg, #FFB6C1, #FF69B4, #FFB6C1);
+  border-radius: 2px;
+}
+
+/* Pita/bow di atas tutup */
+.gift-bow {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 40px;
+}
+
+.bow-loop {
+  position: absolute;
+  width: 28px;
+  height: 22px;
+  border: 4px solid #FFB6C1;
+  border-radius: 50% 50% 10% 50%;
+  top: 4px;
+  background: rgba(255, 182, 193, 0.3);
+}
+
+.bow-l {
+  left: 0;
+  transform: rotate(-20deg);
+}
+
+.bow-r {
+  right: 0;
+  transform: rotate(20deg) scaleX(-1);
+}
+
+.bow-knot {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  background: #FFB6C1;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 0 8px rgba(255, 182, 193, 0.5);
+}
+
+/* Animasi tutup terbuka ke belakang */
+@keyframes lid-open {
+  0% {
+    transform: rotateX(0deg) translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: rotateX(-90deg) translateY(-15px);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(-140deg) translateY(-40px);
+    opacity: 0;
+  }
+}
+
+/* ---- BADAN KADO ---- */
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 180px;
+  height: 170px;
+  background: linear-gradient(135deg, #A0002A, #800020, #900025);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Pita vertikal */
+.gift-ribbon-v {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(90deg, #FFB6C1, #FF69B4, #FFB6C1);
+}
+
+/* Pita horizontal */
+.gift-ribbon-h {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(180deg, #FFB6C1, #FF69B4, #FFB6C1);
+}
+
+/* Cahaya keluar dari dalam kado */
+.gift-glow {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 182, 193, 0.5), transparent);
+  border-radius: 50%;
+  opacity: 0;
+  /* Muncul setelah tutup terbuka (3.7 + 0.5 = 4.2s) */
+  animation: glow-burst 2s ease-out 4.2s forwards;
+}
+
+@keyframes glow-burst {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.15); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-50%) scale(3.5); }
+}
+
+/* Bintang keluar dari kado */
+.gift-sparkle {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  font-size: 1.4rem;
+  color: #FDF5E6;
+  opacity: 0;
+}
+
+.gift-sparkle.s1 { animation: sparkle-fly 1.8s ease-out 4.3s forwards; --sx: -70px; --sy: -100px; }
+.gift-sparkle.s2 { animation: sparkle-fly 1.8s ease-out 4.4s forwards; --sx: 80px; --sy: -110px; }
+.gift-sparkle.s3 { animation: sparkle-fly 1.8s ease-out 4.5s forwards; --sx: -100px; --sy: -50px; }
+.gift-sparkle.s4 { animation: sparkle-fly 1.8s ease-out 4.6s forwards; --sx: 90px; --sy: -60px; }
+.gift-sparkle.s5 { animation: sparkle-fly 1.8s ease-out 4.35s forwards; --sx: -40px; --sy: -120px; }
+.gift-sparkle.s6 { animation: sparkle-fly 1.8s ease-out 4.45s forwards; --sx: 50px; --sy: -115px; }
+
+@keyframes sparkle-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(1.3) rotate(200deg); }
+}
+
+/* ==============================================
+   8. MAIN CONTENT - Konten utama
+   ============================================== */
+#main-content {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+
+#main-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ==============================================
+   9. HERO SECTION - Ucapan utama dengan typing effect
+   ============================================== */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Teks typing */
+.typing-text {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  min-height: 1.3em;
+  margin-bottom: 16px;
+}
+
+/* Kursor berkedip */
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  background: var(--light-pink);
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  animation: cursor-blink 0.8s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hero-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  font-style: italic;
+  color: var(--soft-pink);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transition: opacity 1s ease 0.5s;
+}
+
+.hero-subtitle.show {
+  opacity: 1;
+}
+
+/* Indikator scroll ke bawah */
+.scroll-indicator {
+  text-align: center;
+  animation: scroll-bounce 2.5s ease-in-out infinite;
+  opacity: 0;
+  transition: opacity 1s ease 1s;
+  margin-top: 60px;
+}
+
+.scroll-indicator.show {
+  opacity: 1;
+}
+
+.scroll-indicator span {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid rgba(255, 255, 255, 0.4);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+  transform: rotate(45deg);
+  margin: 10px auto 0;
+}
+
+@keyframes scroll-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-12px); }
+  60% { transform: translateY(-6px); }
+}
+
+/* Dekorasi blur di hero */
+.hero-decor {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-decor.d1 {
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 105, 180, 0.12);
+  top: 10%;
+  left: -5%;
+}
+
+.hero-decor.d2 {
+  width: 250px;
+  height: 250px;
+  background: rgba(255, 182, 193, 0.08);
+  bottom: 15%;
+  right: -3%;
+}
+
+/* ==============================================
+   10. SECTION UMUM - Judul section & spacing
+   ============================================== */
+section {
+  position: relative;
+  padding: 80px 20px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--white);
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.title-icon {
+  display: inline;
+}
+
+/* ==============================================
+   11. LITTLE NOTES - 5 kartu catatan kecil
+   ============================================== */
+#little-notes {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.note-card {
+  padding: 32px 28px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.note-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(255, 105, 180, 0.15);
+}
+
+.note-number {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--light-pink);
+  opacity: 0.5;
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.note-card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--cream);
+  font-weight: 400;
+}
+
+/* ==============================================
+   12. GALLERY - Foto polaroid dengan lightbox
+   ============================================== */
+#gallery {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+/* Style polaroid */
+.polaroid {
+  background: var(--white);
+  padding: 12px 12px 45px 12px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+  width: 190px;
+  flex-shrink: 0;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.06) translateY(-8px);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.3);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.polaroid-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-style: italic;
+  color: #666;
+  padding: 0 8px;
+  line-height: 1.3;
+}
+
+.polaroid {
+  position: relative;
+}
+
+/* ==============================================
+   13. SWEET MESSAGES - 3 kartu pesan manis
+   ============================================== */
+#sweet-messages {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.messages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.message-card {
+  padding: 24px 22px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.message-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(255, 105, 180, 0.12);
+}
+
+.message-quote {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--light-pink);
+  opacity: 0.35;
+  line-height: 1;
+  margin-bottom: -6px;
+}
+
+.message-card p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--cream);
+  font-weight: 400;
+}
+
+/* ==============================================
+   14. ENDING SECTION - Halaman penutup
+   ============================================== */
+#ending {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ending-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 550px;
+}
+
+.ending-heart {
+  font-size: 4rem;
+  color: var(--light-pink);
+  margin-bottom: 24px;
+  animation: heart-beat 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+.ending-inner h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+.ending-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--soft-pink);
+  margin-bottom: 12px;
+}
+
+.ending-signature {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--cream);
+  margin-bottom: 40px;
+}
+
+/* Tombol Close Gift */
+.btn-close-gift {
+  padding: 14px 38px;
+  border: 2px solid var(--light-pink);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--light-pink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-close-gift:hover {
+  background: var(--light-pink);
+  color: var(--deep-maroon);
+  box-shadow: 0 6px 25px rgba(255, 182, 193, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-close-gift:active {
+  transform: scale(0.96);
+}
+
+/* Dekorasi blur di ending */
+.ending-decor {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 105, 180, 0.1), transparent);
+  filter: blur(60px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==============================================
+   15. LIGHTBOX - Modal foto
+   ============================================== */
+#lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#lightbox.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#lightbox-img {
+  max-width: 85vw;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s ease;
+  transform: scale(0.9);
+}
+
+#lightbox.active #lightbox-img {
+  transform: scale(1);
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--soft-pink);
+  white-space: nowrap;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  color: var(--white);
+  font-size: 2.2rem;
+  cursor: pointer;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  line-height: 1;
+}
+
+.lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--white);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-prev {
+  left: 20px;
+}
+
+.lightbox-next {
+  right: 20px;
+}
+
+/* ==============================================
+   16. MUSIC PLAYER - Pemutar musik modern
+   ============================================== */
+#music-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background: rgba(30, 0, 8, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 14px;
+  z-index: 1000;
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+}
+
+#music-player.visible {
+  transform: translateY(0);
+}
+
+.player-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--light-pink);
+  color: var(--deep-maroon);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.player-btn:hover {
+  background: var(--pink);
+  transform: scale(1.05);
+}
+
+.player-btn:active {
+  transform: scale(0.95);
+}
+
+.player-track {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#track-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cream);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.progress-container {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--light-pink), var(--pink));
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.player-controls {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.player-btn-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--cream);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.player-btn-sm:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ==============================================
+   17. CONFETTI CANVAS
+   ============================================== */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10004;
+}
+
+/* ==============================================
+   18. SCROLL ANIMATIONS - Elemen muncul saat di-scroll
+   ============================================== */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease var(--delay, 0s), transform 0.8s ease var(--delay, 0s);
+}
+
+.scroll-animate.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==============================================
+   19. RESPONSIVE - Tablet & HP
+   ============================================== */
+
+/* Tablet (max 900px) */
+@media (max-width: 900px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .messages-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .polaroid {
+    width: 170px;
+  }
+
+  .polaroid img {
+    height: 190px;
+  }
+}
+
+/* HP (max 600px) */
+@media (max-width: 600px) {
+  section {
+    padding: 60px 16px;
+  }
+
+  .lock-time {
+    font-size: 3.5rem;
+  }
+
+  .key {
+    width: 62px;
+    height: 62px;
+    font-size: 1.4rem;
+  }
+
+  .key-empty {
+    width: 62px;
+    height: 62px;
+  }
+
+  .keypad {
+    gap: 10px;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .polaroid {
+    width: 150px;
+    padding: 10px 10px 38px 10px;
+  }
+
+  .polaroid img {
+    height: 170px;
+  }
+
+  .polaroid-caption {
+    font-size: 0.65rem;
+    bottom: 10px;
+  }
+
+  .gallery-grid {
+    gap: 18px;
+  }
+
+  .gift-scene {
+    transform: scale(0.85);
+  }
+
+  .message-card {
+    padding: 28px 22px;
+  }
+
+  .message-quote {
+    font-size: 2.8rem;
+  }
+
+  #music-player {
+    padding: 0 12px;
+    gap: 10px;
+    height: 56px;
+  }
+
+  .player-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .player-btn-sm {
+    width: 30px;
+    height: 30px;
+  }
+
+  #track-name {
+    font-size: 0.75rem;
+  }
+
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-prev {
+    left: 10px;
+  }
+
+  .lightbox-next {
+    right: 10px;
+  }
+}
+
+/* HP kecil (max 380px) */
+@media (max-width: 380px) {
+  .lock-time {
+    font-size: 3rem;
+  }
+
+  .key {
+    width: 56px;
+    height: 56px;
+    font-size: 1.2rem;
+  }
+
+  .key-empty {
+    width: 56px;
+    height: 56px;
+  }
+
+  .polaroid {
+    width: 130px;
+  }
+
+  .polaroid img {
+    height: 150px;
+  }
+}
+/* ==============================================
+   21. SPOTIFY NOW PLAYING CARD
+   ============================================== */
+#now-playing {
+  padding: 40px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spotify-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #121212;
+  border-radius: 14px;
+  padding: 16px 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Gambar album */
+.spotify-album {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.spotify-album img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Info lagu */
+.spotify-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sp-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #1DB954;
+  text-transform: uppercase;
+}
+
+.sp-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Progress bar kecil */
+.sp-progress {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.sp-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #1DB954;
+  border-radius: 2px;
+  transition: width 0.15s linear;
+}
+
+/* Tombol kontrol */
+.spotify-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sp-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.sp-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sp-btn:active {
+  transform: scale(0.9);
+}
+
+/* Tombol play lebih besar dan hijau */
+.sp-btn-play {
+  width: 42px;
+  height: 42px;
+  background: #1DB954;
+  color: #000000;
+}
+
+.sp-btn-play:hover {
+  background: #1ed760;
+  transform: scale(1.05);
+}
+
+.sp-btn-play:active {
+  transform: scale(0.95);
+}
+
+/* Responsif */
+@media (max-width: 480px) {
+  .spotify-card {
+    gap: 14px;
+    padding: 14px 16px;
+  }
+
+  .spotify-album {
+    width: 56px;
+    height: 56px;
+  }
+
+  .sp-title {
+    font-size: 0.82rem;
+  }
+
+  .sp-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sp-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .sp-btn-play {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sp-btn-play svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+/* ==============================================
+   20. REDUCED MOTION - Aksesibilitas
+   ============================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sakura-petal {
+    display: none;
+  }
+}
